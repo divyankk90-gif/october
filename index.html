@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Grand Storybook of My Perfect Princess 👑</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* --- CORE STANDARDIZATION RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fff0f2 0%, #ffe3e8 35%, #ffd1dc 70%, #ffb6c1 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+            position: relative;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* --- AMBIENT FLOATING ELEMENTS SYSTEM --- */
+        .ambient-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUpward linear infinite;
+            opacity: 0.65;
+            filter: drop-shadow(0 2px 5px rgba(255,182,193,0.4));
+        }
+
+        @keyframes floatUpward {
+            0% {
+                transform: translateY(105vh) translateX(0) rotate(0deg) scale(0.7);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-15vh) translateX(120px) rotate(360deg) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        /* --- LUXURY BGM CONTROLLER --- */
+        .premium-audio-btn {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            background: rgba(255, 255, 255, 0.92);
+            color: #ff527b;
+            border: 2px solid #ffccd5;
+            padding: 12px 22px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: 30px;
+            box-shadow: 0 6px 20px rgba(255, 107, 139, 0.15);
+            cursor: pointer;
+            z-index: 1000;
+            letter-spacing: 1px;
+            backdrop-filter: blur(8px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .premium-audio-btn:hover {
+            transform: scale(1.05) translateY(-2px);
+            background: #ff527b;
+            color: white;
+            box-shadow: 0 8px 25px rgba(255, 107, 139, 0.3);
+        }
+
+        /* --- THE MASTER LUXURY CONTAINER --- */
+        .luxury-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 3px solid #ffffff;
+            padding: 40px 30px;
+            border-radius: 32px;
+            box-shadow: 0 30px 80px rgba(255, 130, 150, 0.3);
+            max-width: 480px;
+            width: 92%;
+            z-index: 10;
+            position: relative;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            border-image: linear-gradient(to bottom right, #ffffff, #fff0f2) 1;
+        }
+
+        /* --- MASTER SCROLL WINDOW FOR MAXIMUM CONTENT --- */
+        .scrollable-content-window {
+            overflow-y: auto;
+            padding-right: 8px;
+            margin-bottom: 25px;
+            flex-grow: 1;
+            text-align: left;
+        }
+
+        .scrollable-content-window::-webkit-scrollbar {
+            width: 5px;
+        }
+        .scrollable-content-window::-webkit-scrollbar-thumb {
+            background: linear-gradient(#ffd1dc, #ffb6c1);
+            border-radius: 10px;
+        }
+
+        /* --- TYPOGRAPHY & DESIGN SYSTEM --- */
+        h1.regal-title {
+            font-family: 'Playfair Display', serif;
+            color: #ff426f;
+            font-size: 1.9rem;
+            margin-bottom: 18px;
+            font-weight: 800;
+            text-align: center;
+            line-height: 1.3;
+            letter-spacing: -0.3px;
+        }
+
+        p.regal-subtitle {
+            color: #635356;
+            font-size: 1rem;
+            line-height: 1.75;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        /* --- SEQUENTIAL ROUTING NAVIGATION SYSTEM --- */
+        .next-stage-btn {
+            background: linear-gradient(135deg, #ff527b 0%, #ff7597 50%, #ff8ea4 100%);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 22px rgba(255, 107, 139, 0.35);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: block;
+            margin: 0 auto;
+            letter-spacing: 0.5px;
+        }
+
+        .next-stage-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 28px rgba(255, 107, 139, 0.5);
+        }
+
+        /* --- STAGE 1: THE LIFAFA DESIGN --- */
+        .envelope-container {
+            cursor: pointer;
+            z-index: 10;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .envelope-container:hover { 
+            transform: scale(1.04) rotate(1deg); 
+        }
+        .envelope {
+            width: 340px;
+            height: 230px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 25px 55px rgba(255, 154, 162, 0.4);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #ffe8ec;
+        }
+        .envelope::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-top: 115px solid transparent;
+            border-bottom: 115px solid rgba(255, 238, 241, 0.95);
+            border-left: 170px solid rgba(255, 222, 228, 0.65);
+            border-right: 170px solid rgba(255, 222, 228, 0.65);
+            border-radius: 16px;
+            pointer-events: none;
+        }
+        .wax-seal {
+            width: 65px; 
+            height: 65px;
+            background: linear-gradient(135deg, #ff426f, #ff7597);
+            border-radius: 50%;
+            position: absolute;
+            z-index: 15;
+            box-shadow: 0 6px 18px rgba(255, 66, 111, 0.4);
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            font-size: 1.6rem;
+            animation: pulseWave 2s infinite;
+        }
+        @keyframes pulseWave {
+            0%, 100% { transform: scale(1); box-shadow: 0 6px 18px rgba(255, 66, 111, 0.4); }
+            50% { transform: scale(1.08); box-shadow: 0 10px 25px rgba(255, 66, 111, 0.6); }
+        }
+
+        /* --- STAGE 2: YES NO BUTTON SYSTEM --- */
+        .btn-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            height: 60px;
+            margin-top: 20px;
+        }
+        .luxury-btn {
+            padding: 12px 35px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        #acceptBtn { 
+            background: linear-gradient(135deg, #ff527b, #ff7597); 
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 82, 123, 0.3);
+        }
+        #declineBtn { 
+            background: #ffffff; 
+            color: #a39093; 
+            border: 1px solid #ebd3d6; 
+            position: absolute; 
+            left: 56%; 
+        }
+
+        /* --- STAGE 4: BALLOON POPPING ENGINE --- */
+        .balloon-zone {
+            height: 220px;
+            position: relative;
+            background: linear-gradient(to bottom, #fffcfd, #fff0f3);
+            border-radius: 20px;
+            margin: 20px 0;
+            overflow: hidden;
+            border: 2px dashed #ffb6c1;
+        }
+        .game-balloon {
+            position: absolute;
+            font-size: 2.5rem;
+            cursor: pointer;
+            user-select: none;
+            animation: liftBalloon 3.5s linear infinite;
+        }
+        @规律 keyframes liftBalloon {
+            0% { bottom: -50px; transform: translateX(0) scale(0.9); }
+            50% { transform: translateX(20px) scale(1.1); }
+            100% { bottom: 230px; transform: translateX(-15px) scale(1); }
+        }
+
+        /* --- CARD TIMELINE & LIST ITEM STRUCTS --- */
+        .content-item {
+            margin-bottom: 16px;
+            background: linear-gradient(to right, #ffffff, #fffcfc);
+            padding: 16px 18px;
+            border-radius: 18px;
+            text-align: left;
+            border-left: 4px solid #ff527b;
+            box-shadow: 0 6px 15px rgba(255, 182, 193, 0.12);
+            transition: transform 0.3s ease;
+        }
+        .content-item:hover {
+            transform: translateX(4px);
+        }
+        .content-item b { 
+            color: #ff426f; 
+            display: block; 
+            font-size: 0.9rem; 
+            margin-bottom: 5px;
+            letter-spacing: 0.3px;
+        }
+        .content-item span {
+            color: #57484a;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        /* --- STAGE 7: COMPLIMENT ENGINE UI --- */
+        .compliment-display-box {
+            background: #fff5f6;
+            border: 1px solid #ffd1dc;
+            padding: 20px;
+            border-radius: 20px;
+            min-height: 90px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Caveat', cursive;
+            font-size: 1.6rem;
+            color: #ff426f;
+            margin: 20px 0;
+            box-shadow: inset 0 2px 8px rgba(255,182,193,0.2);
+            text-align: center;
+        }
+
+        /* --- STAGE 8: VIRTUAL SWEET BUFFET --- */
+        .buffet-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+        }
+        .buffet-item {
+            font-size: 3rem;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            user-select: none;
+        }
+        .buffet-item:hover {
+            transform: scale(1.25) rotate(5deg);
+        }
+        .buffet-item:active {
+            transform: scale(0.9);
+        }
+
+        /* --- STAGE 10: VAULT & COUPON DESIGN --- */
+        .premium-gift { 
+            font-size: 4.5rem; 
+            cursor: pointer; 
+            animation: ultraPulse 1.8s infinite; 
+            margin: 25px 0; 
+            display: inline-block;
+        }
+        @keyframes ultraPulse { 
+            0%, 100% { transform: scale(1) rotate(0deg); } 
+            50% { transform: scale(1.12) rotate(3deg); } 
+        }
+        .secret-voucher {
+            margin-top: 20px;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffeef1 100%);
+            border: 2px dashed #ff527b;
+            padding: 20px;
+            text-align: center;
+            border-radius: 20px;
+            color: #ff426f;
+            font-weight: 700;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            box-shadow: 0 10px 25px rgba(255, 82, 123, 0.1);
+        }
+
+        /* --- ENGINE MECHANICS CLASSES --- */
+        .hidden { 
+            display: none !important; 
+            opacity: 0; 
+        }
+        .fade-renderer { 
+            animation: smoothReveal 0.6s cubic-bezier(0.215, 0.610, 0.355, 1) forwards; 
+        }
+        @keyframes smoothReveal { 
+            from { opacity: 0; transform: scale(0.95) translateY(15px); } 
+            to { opacity: 1; transform: scale(1) translateY(0); } 
+        }
+    </style>
+</head>
+<body>
+
+    <button class="premium-audio-btn" id="audioTrigger">🎵 PLAY MELODY</button>
+    <audio id="royalSymphony" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+    <div class="envelope-container fade-renderer" id="stage1">
+        <div class="envelope">
+            <div class="wax-seal">💝</div>
+            <div style="font-family: 'Playfair Display', serif; font-style: italic; color: #8a7a7c; margin-top: 85px; font-size: 1.1rem; font-weight: 700;">To My Absolute Favorite Person ✨</div>
+            <p style="font-size: 0.75rem; color: #c4b2b5; margin-top: 12px; font-weight: 600;">(Kindly tap the wax seal to unwrap everything)</p>
+        </div>
+    </div>
+
+    <div class="luxury-card hidden" id="stage2">
+        <h1 class="regal-title">An Unconditional Request For Someone Elite 🥺</h1>
+        <p class="regal-subtitle">
+            Kuch dates calendar me bohot hi unique hoti hain, aur aaj ka din poori duniya me sabse haseen hai kyunki aaj aapka birthday hai! Kya main aapki iss magical journey ka official partner ban sakta hu?
+        </p>
+        <div class="btn-wrapper">
+            <button class="luxury-btn" id="acceptBtn">YES, ALWAYS! ✨</button>
+            <button class="luxury-btn" id="declineBtn">NO 🙈</button>
+        </div>
+    </div>
+
+    <div class="luxury-card hidden" id="stage3">
+        <div class="scrollable-content-window">
+            <h1 class="regal-title">Surprise #1: Mere Dil Ka Khat 📖</h1>
+            <p style="font-family: 'Playfair Display', serif; font-style: italic; color: #ff527b; font-size: 1.15rem; margin-bottom: 12px; font-weight: 700;">Mere Dil Se Tera Dil Tak...</p>
+            <p style="color: #4f3f42; font-size: 0.92rem; line-height: 1.8; text-align: justify; font-weight: 600; margin-bottom: 12px;">
+                Aaj ka din mere liye kisi bade tyohar se kam nahi hai. Jab aap smile karti ho, toh aisa lagta hai maano poori kainaat me ek sath lakhon phool khil gaye hon. May this beautiful, heart-melting smile stay on your face forever and ever! 
+            </p>
+            <p style="color: #4f3f42; font-size: 0.92rem; line-height: 1.8; text-align: justify; font-weight: 600; margin-bottom: 12px;">
+                Main shukraguzar hu uss rab ka jisne aapko itni fursat se banaya aur meri zindagi me bheja. Aap sirf umar me grow nahi ho rhi hain, aap har saal aur zyada precious, elegant, smart aur gorgeous hoti ja rahi ho. Meri duniya aapse shuru hokar aapse par hi khatam hoti hai.
+            </p>
+            <p style="color: #4f3f42; font-size: 0.92rem; line-height: 1.8; text-align: justify; font-weight: 600;">
+                Main chahta hu ki aapka har ek gham mera ho jaye aur meri har ek khushi aapke raste me bich jaye. Wish you infinite success, bundles of cute cozy moments, and immense divine love today and always! Happy Birthday sweetheart! You are my forever blessing. 🌟💖
+            </p>
+        </div>
+        <button class="next-stage-btn" onclick="navigateToStage(4)">Proceed To Surprise #2 🚀</button>
+    </div>
+
+    <div class="luxury-card hidden" id="stage4">
+        <h1 class="regal-title">Surprise #2: Pop the Birthday Joy! 🎈</h1>
+        <p class="regal-subtitle" style="font-size: 0.9rem;">Agla grand surprise unlock karne ke liye niche zone me se jaldi se koi bhi <b>5 Balloons pop</b> kijiye!</p>
+        <div style="font-size: 0.95rem; color: #ff426f; font-weight: 700; margin: 5px 0;">Balloons Popped: <span id="gameScoreDisplay">0</span> / 5</div>
+        
+        <div class="balloon-zone" id="balloonSpawnZone">
+            </div>
+        <button class="next-stage-btn hidden" id="balloonNextActionBtn" onclick="navigateToStage(5)">Explore Memory Lane 🔓</button>
+    </div>
+
+    <div class="luxury-card hidden" id="stage5">
+        <div class="scrollable-content-window">
+            <h1 class="regal-title">Surprise #3: Our Golden Diary 🌸</h1>
+            <p class="regal-subtitle" style="margin-bottom: 15px; font-size: 0.9rem;">Hamari choti-choti baatein aur wo haseen yaadein jo mere dil me hamesha ke liye locked hain:</p>
+            
+            <div class="content-item">
+                <b>CHAPTER 1 • THE MAGICAL BEGINNING 💫</b>
+                <span>Jab hum pehli baar mile standard connect hue the, tab maine sapne me bhi nahi socha tha ki aap meri poori duniya, mera sukoon ban jaogi. Wo shuruati sweet baatein dil me ghar kar gayi hain.</span>
+            </div>
+            <div class="content-item">
+                <b>CHAPTER 2 • THE LATE NIGHT SYMPHONY 📞</b>
+                <span>Hamari wo lambi late-night calls, bina kisi topic ke ghanto tak ek doosre ki awaz sunna, choti baaton par zor-zor se hassna aur ek dusre ko handle karna sabse amazing hai.</span>
+            </div>
+            <div class="content-item">
+                <b>CHAPTER 3 • THE INSIDE JOKE EMPIRE 🤭</b>
+                <span>Aise codes aur baatein jo sirf hum dono samajhte hain! Ek dusre ko chidhana, gussa dilana aur phir ek pyaari si smile ke sath sab kuch theek kar lena hamari special power hai.</span>
+            </div>
+            <div class="content-item">
+                <b>CHAPTER 4 • MY ULTRA SECURE SAFE PLACE 🛡️</b>
+                <span>Zindagi me chahe kitna bhi stress ho ya din kharab ho, aapse baat karte hi, aapki ek awaz sunte hi saari negativity gayab ho jati hai. Aap hi mera real happy space ho.</span>
+            </div>
+            <div class="content-item">
+                <b>CHAPTER 5 • THE SWEET FOREVER VISION 🌹</b>
+                <span>Aapki har khushi ko multiply karna aur aapke har mushkil waqt me aapka haath mazbooti se thaame rakhna hi mera sabse bada aur sachha sapna hai. We are a team!</span>
+            </div>
+        </div>
+        <button class="next-stage-btn" onclick="navigateToStage(6)">Read Your Rules 📜</button>
+    </div>
+
+    <div class="luxury-card hidden" id="stage6">
+        <div class="scrollable-content-window">
+            <h1 class="regal-title">Surprise #4: The Princess Royal Rules 👑</h1>
+            <p class="regal-subtitle" style="margin-bottom: 15px; font-size: 0.9rem;">Aaj ke din aapko ye saare rules strictly aur bina kisi nakhre ke follow karne honge:</p>
+            
+            <div class="content-item">
+                <b>RULE #01: UNLIMITED RADIANT SMILING ☀️</b>
+                <span>Aaj ke din gussa karna, muh fulana ya sad hona strictly zero-tolerated hai. Aapko har minute bas apni sabse pyari si smile maintain karni hai.</span>
+            </div>
+            <div class="content-item">
+                <b>RULE #02: DIET DECLARES WAR 🎂</b>
+                <span>Calories count karna aaj total ban hai! Ek extra large double layer piece cake aur aapka saara favorite fast food khana aaj mandatory hai.</span>
+            </div>
+            <div class="content-item">
+                <b>RULE #03: ATTENTION DOMINATION 👑</b>
+                <span>Aaj aap pure universe ka center of attention ho. Meri saari baatein, waqt aur loyalty sirf aapke nakhre uthane ke liye 100% reserved hain!</span>
+            </div>
+            <div class="content-item">
+                <b>RULE #04: NO OVERTHINKING ALLOWED 🚫</b>
+                <span>Aapka ye dimaag aaj bura ya stress wala kuch nahi sochega. Aaj sirf acchi vibes aur dher saara laad-pyaar chalega.</span>
+            </div>
+            <div class="content-item">
+                <b>RULE #05: COMPLIMENT RECEIVER MODE On 🎀</b>
+                <span>Main jitni bhi tareefein karu, aapko chupchap use accept karna hoga bina ye bole ki 'main jhoot bol rha hu'. Mai hamesha sach bolta hu!</span>
+            </div>
+            <div class="content-item">
+                <b>RULE #06: CHOOSE WHATEVER YOU WANT 🛍️</b>
+                <span>Aaj aapki chalegi! Jo dekhna hai, jo sunna hai, jo khana hai bas order kijiye, aapka ye sevak haazir hai.</span>
+            </div>
+        </div>
+        <button class="next-stage-btn" onclick="navigateToStage(7)">Launch Compliment Machine 💖</button>
+    </div>
+
+    <div class="luxury-card hidden" id="stage7">
+        <h1 class="regal-title">Surprise #5: The Compliment Generator 🧁</h1>
+        <p class="regal-subtitle">Mujhe pata hai aap bohot cute ho, par yakin nahi aata toh is magical button ko daba kar khud dekh lo:</p>
+        
+        <div class="compliment-display-box" id="complimentBoxViewer">
+            Click the button below to generate a real cute compliment! ✨
+        </div>
+
+        <button class="next-stage-btn" id="generateComplimentBtn" style="background: linear-gradient(135deg, #ff7597, #ff426f); margin-bottom: 15px;">Generate Praise! 💕</button>
+        <button class="next-stage-btn hidden" id="complimentNextBtn" onclick="navigateToStage(8)">Go to Virtual Buffet 🍰</button>
+    </div>
+
+    <div class="luxury-card hidden" id="stage8">
+        <h1 class="regal-title">Surprise #6: The Virtual Birthday Feast 🍰</h1>
+        <p class="regal-subtitle">Diet rules break ho chuke hain! In treats par tap karke inhe khao aur maze karo (Click them all):</p>
+        
+        <div class="buffet-container">
+            <div class="buffet-item" onclick="eatSweetItem(this, 'Cake')">🎂</div>
+            <div class="buffet-item" onclick="eatSweetItem(this, 'Chocolate')">🍫</div>
+            <div class="buffet-item" onclick="eatSweetItem(this, 'Donut')">🍩</div>
+            <div class="buffet-item" onclick="eatSweetItem(this, 'Icecream')">🍦</div>
+        </div>
+        
+        <div id="buffetStatusLogger" style="font-weight: 700; color: #ff426f; font-size: 0.95rem; margin-bottom: 15px; height: 25px;">
+            Tap on any dessert to start eating! 😋
+        </div>
+        <button class="next-stage-btn hidden" id="buffetNextActionBtn" onclick="navigateToStage(9)">Enter Promise Wall ♾️</button>
+    </div>
+
+    <div class="luxury-card hidden" id="stage9">
+        <div class="scrollable-content-window">
+            <h1 class="regal-title">Surprise #7: Our Eternal Promises ♾️</h1>
+            <p class="regal-subtitle" style="margin-bottom: 15px; font-size: 0.9rem;">Mera aapke liye lifetime commitment aur kuch sachhe vaade:</p>
+            
+            <div class="content-item" style="border-left-color: #ff7597;">
+                <b>PROMISE 01 • NEVER LETTING GO ❤️</b>
+                <span>Chahe situation kaisi bhi ho, gussa kitna bhi ho, main aapka haath kabhi nahi chhodunga. Hum milkar har problem solve karenge.</span>
+            </div>
+            <div class="content-item" style="border-left-color: #ff7597;">
+                <b>PROMISE 02 • THE LAUGHTER ASSURANCE 😂</b>
+                <span>Main hamesha koshish karunga ki aapki ye precious smile kabhi gayab na ho. Aapko hasane ke liye mai kuch bhi ban sakta hu.</span>
+            </div>
+            <div class="content-item" style="border-left-color: #ff7597;">
+                <b>PROMISE 03 • HONESTY & RESPECT ALWAYS 👑</b>
+                <span>Aapko hamesha ek rani ki tarah respect dena, aapki saari baaton ko dhyan se sunna aur aapse hamesha 100% loyal rehna mera pakka vaada hai.</span>
+            </div>
+            <div class="content-item" style="border-left-color: #ff7597;">
+                <b>PROMISE 04 • EXTRA CARE IN SICKNESS ☕</b>
+                <span>Jab bhi aap tired ya sick feel karoge, mai dher saara laad ladaunga, hot chocolate banaunga aur aapka sir dabaunga!</span>
+            </div>
+        </div>
+        <button class="next-stage-btn" onclick="navigateToStage(10)">Unlock Final Royal Vault 🎁</button>
+    </div>
+
+    <div class="luxury-card hidden" id="stage10">
+        <h1 class="regal-title">The Secret Royal Grand Vault 🎁</h1>
+        <p class="regal-subtitle">Aap is beautiful safar ke aakhri padao par hain! Box par click karke apni official royal prize ticket claim kijiye:</p>
+        
+        <div class="premium-gift" id="ultimateGiftBox">🎁</div>
+        <p id="vaultHintLine" style="font-size: 0.85rem; color: #ff527b; font-weight: 700;">(Tap the box to break the golden seal!)</p>
+        
+        <div class="secret-voucher hidden" id="royalVoucherBlock">
+            👑 OFFICIAL PRINCESS TICKET:<br>
+            <span style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 800; font-size: 1rem; display: block; margin-top: 8px;">
+                "ONE INFINITE LONG WARM HUG + AN ENDLESS AMOUNT OF CARE & ATTENTION + A GRAND ROMANTIC DINNER SURPRISE DATE"
+            </span>
+            <div style="font-size: 0.75rem; margin-top: 10px; color: #a39093;">Redeemable life-time with Divyank! 💕🎟️</div>
+        </div>
+    </div>
+
+    <script>
+        let currentActiveStageId = 1;
+        let balloonPopScoreCounter = 0;
+        let balloonGenerationIntervalRef;
+        let totalComplimentsClicked = 0;
+        let totalItemsEatenCount = 0;
+
+        const audioTriggerElement = document.getElementById('audioTrigger');
+        const royalSymphonyAudioElement = document.getElementById('royalSymphony');
+        const declineBtnElement = document.getElementById('declineBtn');
+        const acceptBtnElement = document.getElementById('acceptBtn');
+        const balloonSpawnZoneElement = document.getElementById('balloonSpawnZone');
+        const gameScoreDisplayElement = document.getElementById('gameScoreDisplay');
+        const balloonNextActionBtnElement = document.getElementById('balloonNextActionBtn');
+        const ultimateGiftBoxElement = document.getElementById('ultimateGiftBox');
+        const royalVoucherBlockElement = document.getElementById('royalVoucherBlock');
+        const vaultHintLineElement = document.getElementById('vaultHintLine');
+        const complimentBoxViewerElement = document.getElementById('complimentBoxViewer');
+        const generateComplimentBtnElement = document.getElementById('generateComplimentBtn');
+        const complimentNextBtnElement = document.getElementById('complimentNextBtn');
+        const buffetStatusLoggerElement = document.getElementById('buffetStatusLogger');
+        const buffetNextActionBtnElement = document.getElementById('buffetNextActionBtn');
+
+        // LUXURY ARRAY OF HIGH QUALITY COMPLIMENTS
+        const luxuryCuteComplimentsArray = [
+            "Aapki smile poori duniya me sabse best hai! Rooz muskuraya karo 🌺",
+            "Bhagwan ne aapko banane me bohot saara time liya hai, ultra gorgeous princess! ✨",
+            "Aap jab smile karti ho na, toh sach me mere dil ki dhadkan double ho jaati hai 💓",
+            "Aap itni zyada cute ho ki chocolate bhi aapke saamne fiki lagti hai 🍫",
+            "Zindagi me har cheez badal sakti hai par aapke liye mera pyaar hamesha same rahega ♾️",
+            "Aap sirf meri partner nahi ho, aap mera sabse pyara soft khilona ho 🧸",
+            "Your elegance and voice are pure magic. can listen to you all day long! 🎙️",
+            "You have the purest soul and the most mesmerizing eyes in the entire universe! 👀💖"
+        ];
+
+        // 1. SOUND SYSTEM MANAGER
+        let isAudioTrackPlaying = false;
+        audioTriggerElement.addEventListener('click', () => {
+            if (!isAudioTrackPlaying) {
+                royalSymphonyAudioElement.play().catch(err => console.log("Audio pipeline buffered."));
+                audioTriggerElement.innerText = "⏸️ MUTE MUSIC";
+                isAudioTrackPlaying = true;
+            } else {
+                royalSymphonyAudioElement.pause();
+                audioTriggerElement.innerText = "🎵 PLAY MELODY";
+                isAudioTrackPlaying = false;
+            }
+        });
+
+        // 2. STAGE SEAMLESS ROUTING SYSTEM
+        function navigateToStage(targetStageNumber) {
+            document.getElementById(`stage${currentActiveStageId}`).classList.add('hidden');
+            const targetCardNode = document.getElementById(`stage${targetStageNumber}`);
+            targetCardNode.classList.remove('hidden');
+            targetCardNode.classList.add('fade-renderer');
+            currentActiveStageId = targetStageNumber;
+
+            // Trigger specific subsystem mechanics upon entry
+            if(targetStageNumber === 4) { 
+                initializeBalloonPopGameEngine(); 
+            } else { 
+                clearInterval(balloonGenerationIntervalRef); 
+            }
+        }
+
+        // Init Stage 1 Envelope Click
+        document.getElementById('stage1').addEventListener('click', () => {
+            confetti({ particleCount: 25, spread: 50, colors: ['#ff527b', '#ffffff', '#ffd1dc'] });
+            navigateToStage(2);
+        });
+
+        // 3. SMART DEEPLY CALIBRATED DECLINE RUNNER
+        function triggerDeclineBtnEscapeRouting() {
+            const safeBoundaryPadding = 60;
+            const horizontalMaxRange = window.innerWidth - declineBtnElement.offsetWidth - safeBoundaryPadding;
+            const verticalMaxRange = window.innerHeight - declineBtnElement.offsetHeight - safeBoundaryPadding;
+            
+            const randomlyComputedX = Math.floor(Math.random() * Math.max(horizontalMaxRange, 10));
+            const randomlyComputedY = Math.floor(Math.random() * Math.max(verticalMaxRange, 10));
+
+            declineBtnElement.style.position = 'fixed';
+            declineBtnElement.style.left = randomlyComputedX + 'px';
+            declineBtnElement.style.top = randomlyComputedY + 'px';
+        }
+        declineBtnElement.addEventListener('mouseover', triggerDeclineBtnEscapeRouting);
+        declineBtnElement.addEventListener('touchstart', (event) => { 
+            event.preventDefault(); 
+            triggerDeclineBtnEscapeRouting(); 
+        });
+
+        // Accept Flow Activator
+        acceptBtnElement.addEventListener('click', () => {
+            executeGrandConfettiExplosionShower();
+            navigateToStage(3);
+        });
+
+        // 4. MINI BALOON GAME SUBSYSTEM CODE
+        function initializeBalloonPopGameEngine() {
+            if(balloonSpawnZoneElement.children.length > 0) return;
+            balloonGenerationIntervalRef = setInterval(() => {
+                const balloonDomNode = document.createElement('div');
+                balloonDomNode.classList.add('game-balloon');
+                balloonDomNode.innerHTML = ['🎈', '💖', '🧁', '🌸', '✨'][Math.floor(Math.random() * 5)];
+                balloonDomNode.style.left = Math.random() * 88 + '%';
+                balloonDomNode.style.animationDuration = Math.random() * 1.5 + 2.2 + 's';
+                
+                balloonDomNode.addEventListener('click', () => {
+                    balloonPopScoreCounter++;
+                    gameScoreDisplayElement.innerText = balloonPopScoreCounter;
+                    
+                    confetti({ 
+                        particleCount: 18, 
+                        spread: 35, 
+                        origin: { x: parseFloat(balloonDomNode.style.left) / 100, y: 0.55 },
+                        colors: ['#ff426f', '#ffd1dc']
+                    });
+                    balloonDomNode.remove();
+                    
+                    if(balloonPopScoreCounter >= 5) {
+                        balloonNextActionBtnElement.classList.remove('hidden');
+                        balloonNextActionBtnElement.classList.add('fade-renderer');
+                        clearInterval(balloonGenerationIntervalRef);
+                    }
+                });
+                balloonSpawnZoneElement.appendChild(balloonDomNode);
+                setTimeout(() => { balloonDomNode.remove(); }, 3500);
+            }, 750);
+        }
+
+        // 5. COMPLIMENT HUB FUNCTIONAL CODES
+        generateComplimentBtnElement.addEventListener('click', () => {
+            totalComplimentsClicked++;
+            const randomPickIndex = Math.floor(Math.random() * luxuryCuteComplimentsArray.length);
+            complimentBoxViewerElement.innerText = luxuryCuteComplimentsArray[randomPickIndex];
+            complimentBoxViewerElement.style.fontFamily = "'Caveat', cursive";
+            
+            confetti({ particleCount: 10, spread: 25, colors: ['#ff7597', '#ffffff'] });
+
+            if(totalComplimentsClicked >= 3) {
+                complimentNextBtnElement.classList.remove('hidden');
+                complimentNextBtnElement.classList.add('fade-renderer');
+            }
+        });
+
+        // 6. SWEET FOOD BUFFET HANDLER ENGINE
+        const trackingEatenItemsObject = { Cake: false, Chocolate: false, Donut: false, Icecream: false };
+        function eatSweetItem(domElementRef, itemNameString) {
+            if(trackingEatenItemsObject[itemNameString] === true) {
+                buffetStatusLoggerElement.innerText = `Aapne ye ${itemNameString} pehle hi kha liya hai! Chatori kahin ki! 😋`;
+                return;
+            }
+            
+            trackingEatenItemsObject[itemNameString] = true;
+            totalItemsEatenCount++;
+            domElementRef.style.opacity = '0.3';
+            domElementRef.style.transform = 'scale(0.8)';
+            domElementRef.style.pointerEvents = 'none';
+            
+            buffetStatusLoggerElement.innerText = `Yum! Finished the delicious ${itemNameString}! 🍰`;
+            confetti({ particleCount: 20, spread: 45, colors: ['#ffd1dc', '#ff527b'] });
+
+            if(totalItemsEatenCount >= 4) {
+                buffetStatusLoggerElement.innerText = "Wow! Saare sweets khatam! Complete Foodie Mode! 👑";
+                buffetNextActionBtnElement.classList.remove('hidden');
+                buffetNextActionBtnElement.classList.add('fade-renderer');
+            }
+        }
+
+        // 7. FINAL CORE ULTIMATE VAULT MANAGER
+        ultimateGiftBoxElement.addEventListener('click', () => {
+            ultimateGiftBoxElement.innerHTML = "✨🔓✨";
+            ultimateGiftBoxElement.style.animation = "none";
+            royalVoucherBlockElement.classList.remove('hidden');
+            royalVoucherBlockElement.classList.add('fade-renderer');
+            vaultHintLineElement.classList.add('hidden');
+            
+            // Grand continuous luxury finish pop sequence
+            confetti({ particleCount: 90, spread: 90, colors: ['#ff426f', '#ffffff', '#ffccd5'] });
+        });
+
+        // 8. LUXURY RAINBOW CONFETTI SHOWER LOGIC MODULE
+        function executeGrandConfettiExplosionShower() {
+            const runtimeEnd = Date.now() + (4 * 1000);
+            const premiumBrandPalettes = ['#ff426f', '#ff7597', '#ffffff', '#ffccd5', '#ffeef1'];
+            (function frameworkFrameLoop() {
+                confetti({ particleCount: 4, angle: 60, spread: 60, origin: { x: 0 }, colors: premiumBrandPalettes });
+                confetti({ particleCount: 4, angle: 120, spread: 60, origin: { x: 1 }, colors: premiumBrandPalettes });
+                if (Date.now() < runtimeEnd) { 
+                    requestAnimationFrame(frameworkFrameLoop); 
+                }
+            }());
+        }
+
+        // 9. AUTOMATED CORE BACKGROUND PACKETS BACKGROUND INJECTOR
+        function buildAmbientFloatingParticle() {
+            const particleDomElement = document.createElement('div');
+            particleDomElement.classList.add('ambient-particle');
+            particleDomElement.innerHTML = ['🌸', '❤️', '✨', '💖', '🧁', '🎈'][Math.floor(Math.random() * 6)];
+            particleDomElement.style.left = Math.random() * 100 + 'vw';
+            particleDomElement.style.fontSize = Math.random() * 14 + 14 + 'px';
+            particleDomElement.style.animationDuration = Math.random() * 5 + 4.5 + 's';
+            document.body.appendChild(particleDomElement);
+            setTimeout(() => { particleDomElement.remove(); }, 9500);
+        }
+        setInterval(buildAmbientFloatingParticle, 300);
+    </script>
+</body>
+</html>
